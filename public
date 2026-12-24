@@ -1,0 +1,176 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EID 자리 배치표</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:20px}
+main{display:grid;grid-template-columns:300px 1fr;gap:15px;padding:15px}
+.panel{background:#151d31;border:1px solid #34425e;border-radius:14px;padding:15px}
+h1{font-size:23px}h2{font-size:17px}
+input,select,button{padding:10px;border-radius:8px;border:1px solid #34425e;background:#0e1729;color:white}
+input{width:100%;margin:5px 0}
+button{cursor:pointer;margin:3px}
+.primary{background:#2878ed}
+.danger{background:#71303b}
+.roster{max-height:400px;overflow:auto}
+.person{padding:9px;margin:5px 0;background:#0e1729;border-radius:8px;display:flex;justify-content:space-between;gap:5px}
+.board{display:grid;grid-template-columns:repeat(10,minmax(45px,1fr));gap:7px}
+.slot{min-height:70px;background:#0e1729;border:1px dashed #52617c;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:5px}
+.card{padding:9px 3px;width:100%;text-align:center;border-radius:7px;font-size:11px;font-weight:bold;cursor:grab;overflow-wrap:anywhere}
+.r5{background:#71303b;border:1px solid #e36a76}
+.r4{background:#174b91;border:1px solid #4c9aff}
+.member{background:#354158;border:1px solid #71809a}
+small{color:#9eacc4}
+@media(max-width:850px){main{grid-template-columns:1fr}.board{grid-template-columns:repeat(5,minmax(45px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<h1>[EID] ELITE ORDER</h1>
+<p>길드 자리 배치표 · 100명</p>
+</header>
+<main>
+<section class="panel">
+<h2>길드원 관리</h2>
+<input id="name" placeholder="길드원 이름">
+<select id="role">
+<option value="member">일반</option>
+<option value="r4">R4</option>
+<option value="r5">R5</option>
+</select>
+<button class="primary" onclick="add()">길드원 추가</button>
+<br>
+<button onclick="login()">관리자 로그인</button>
+<button onclick="logout()">로그아웃</button>
+<div id="status">일반 모드</div>
+<div class="roster" id="roster"></div>
+</section>
+<section class="panel">
+<button onclick="clearBoard()">배치 비우기</button>
+<button class="primary" onclick="saveImage()">이미지 저장</button>
+<div style="margin:12px 0">
+<span style="color:#4c9aff">● R4</span>
+<span style="color:#e36a76">● R5</span>
+<span style="color:#9eacc4">● 일반</span>
+</div>
+<div class="board" id="board"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+const MAX=100;
+const ADMIN_PASSWORD="EID_CHANGE_THIS_PASSWORD";
+let people=JSON.parse(localStorage.getItem("eid_people")||"[]");
+let slots=JSON.parse(localStorage.getItem("eid_slots")||"null")||Array(MAX).fill(null);
+let admin=false,selected=null,dragged=null;
+
+function save(){
+ localStorage.setItem("eid_people",JSON.stringify(people));
+ localStorage.setItem("eid_slots",JSON.stringify(slots));
+}
+function login(){
+ let p=prompt("관리자 비밀번호");
+ if(p===ADMIN_PASSWORD){admin=true;render()}
+ else if(p!==null)alert("비밀번호가 틀렸습니다.");
+}
+function logout(){admin=false;selected=null;render()}
+function add(){
+ if(!admin)return alert("관리자 로그인이 필요합니다.");
+ let n=document.getElementById("name").value.trim();
+ if(!n)return alert("이름을 입력하세요.");
+ if(people.length>=MAX)return alert("최대 100명입니다.");
+ if(people.some(p=>p.name===n))return alert("이미 등록된 이름입니다.");
+ people.push({id:Date.now()+Math.random(),name:n,role:document.getElementById("role").value});
+ document.getElementById("name").value="";
+ save();render();
+}
+function remove(id){
+ if(!admin)return;
+ if(!confirm("삭제할까요?"))return;
+ people=people.filter(p=>p.id!==id);
+ slots=slots.map(x=>x===id?null:x);
+ save();render();
+}
+function edit(id){
+ if(!admin)return;
+ let p=people.find(x=>x.id===id);
+ let n=prompt("이름 수정",p.name);
+ if(n===null)return;
+ p.name=n.trim()||p.name;
+ save();render();
+}
+function move(id,index){
+ if(!admin)return;
+ let old=slots.indexOf(id);
+ let target=slots[index];
+ if(old>=0)slots[old]=target;
+ slots[index]=id;
+ selected=null;save();render();
+}
+function render(){
+ document.getElementById("status").textContent=admin?"관리자 모드":"일반 모드";
+ let r=document.getElementById("roster");
+ r.innerHTML="";
+ people.forEach(p=>{
+  let d=document.createElement("div");
+  d.className="person";
+  let name=document.createElement("span");
+  name.textContent=p.name+" ("+p.role.toUpperCase()+")";
+  name.onclick=()=>{if(admin)selected=p.id};
+  d.append(name);
+  if(admin){
+   let e=document.createElement("button");
+   e.textContent="수정";e.onclick=()=>edit(p.id);
+   let x=document.createElement("button");
+   x.textContent="삭제";x.onclick=()=>remove(p.id);
+   d.append(e,x);
+  }
+  r.append(d);
+ });
+ let b=document.getElementById("board");
+ b.innerHTML="";
+ for(let i=0;i<MAX;i++){
+  let box=document.createElement("div");
+  box.className="slot";
+  box.ondragover=e=>e.preventDefault();
+  box.ondrop=e=>{e.preventDefault();if(dragged!==null)move(dragged,i)};
+  box.onclick=()=>{if(selected!==null)move(selected,i)};
+  let number=document.createElement("small");
+  number.textContent=i+1;
+  box.append(number);
+  let p=people.find(x=>x.id===slots[i]);
+  if(p){
+   let c=document.createElement("div");
+   c.className="card "+p.role;
+   c.textContent=p.name;
+   c.draggable=admin;
+   c.ondragstart=()=>dragged=p.id;
+   c.ondragend=()=>dragged=null;
+   box.append(c);
+  }
+  b.append(box);
+ }
+}
+function clearBoard(){
+ if(!admin)return alert("관리자 로그인이 필요합니다.");
+ if(confirm("배치를 모두 비울까요?")){
+ slots=Array(MAX).fill(null);save();render();
+ }
+}
+async function saveImage(){
+ if(!window.html2canvas)return alert("이미지 기능을 불러오지 못했습니다.");
+ let canvas=await html2canvas(document.getElementById("board"),{backgroundColor:"#0e1729",scale:2});
+ let a=document.createElement("a");
+ a.download="EID_자리배치표.png";
+ a.href=canvas.toDataURL();
+ a.click();
+}
+render();
+</script>
+</body>
+</html>
