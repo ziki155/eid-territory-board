@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>[EID] ELITE ORDER · 영지 배치표</title>
+<style>
+:root{--bg:#0b1220;--panel:#142238;--line:#30445f;--gold:#e8c477;--muted:#a6b5c9;--ink:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:radial-gradient(ellipse at 50% -10%,#30496b 0,#111d30 42%,#090f1a 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:1100px;margin:auto}.hero{text-align:center;padding:14px 8px 18px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;font-weight:900}.hero h1{font-size:clamp(25px,5vw,38px);letter-spacing:2px;margin:8px 0}.hero p{font-size:12px;color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#172840,#101b2c);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 15px 40px #0005}
+.topbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}.btn{border:1px solid #536985;background:#243851;color:#fff;border-radius:10px;padding:10px 14px;font-weight:750;font-size:13px}.btn.gold{background:linear-gradient(135deg,#f0d69b,#bd9149);color:#172033;border:0}.btn:disabled{opacity:.5}
+.commander{max-width:390px;margin:0 auto 14px;border:1px solid #c49a54;border-radius:14px;padding:12px;background:linear-gradient(135deg,#493b27,#1d2b40);text-align:center;box-shadow:0 0 22px #d5a94b20}.commander small{display:block;color:#f1d18f;font-size:10px;letter-spacing:3px;font-weight:900}.commander b{display:block;margin:4px 0 8px;font-size:16px}.commander .coord{display:flex;gap:6px;justify-content:center}.commander input{width:95px;text-align:center}
+input,select{background:#0c1727;border:1px solid #405773;color:white;border-radius:9px;padding:10px;min-width:0}
+.board-title{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 10px}.board-title strong{letter-spacing:1px}.board-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.slot{position:relative;min-height:72px;border:1px solid #354b67;border-radius:10px;background:linear-gradient(150deg,#1c304a,#142238);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 3px;gap:3px;touch-action:pan-y;overflow:hidden}
+.slot.empty{border-style:dashed;background:#101c2d}.slot .num{font-size:10px;color:#a6b7cc}.slot .name{font-size:12px;font-weight:800;text-align:center;overflow-wrap:anywhere;line-height:1.2}.slot .rank{font-size:9px;font-weight:900;letter-spacing:.5px}
+.slot.r1{background:linear-gradient(145deg,#34465e,#1a2a40);border-color:#71849c}.slot.r2{background:linear-gradient(145deg,#235b4b,#17392f);border-color:#4b9b7d}.slot.r3{background:linear-gradient(145deg,#554078,#33264d);border-color:#9b7bc7}.slot.r4{background:linear-gradient(145deg,#245b91,#183b61);border-color:#75b5f2}.slot.r5{background:linear-gradient(145deg,#80602a,#493719);border-color:#e7c477}
+.slot.over{outline:3px solid #ffe19a;transform:scale(1.025)}.slot[draggable=true]{cursor:grab}.slot[draggable=true]{touch-action:none}.del{position:absolute;right:3px;top:3px;border:0;border-radius:6px;background:#842f3d;color:#fff;font-size:11px;line-height:1;padding:4px 6px}
+.legend{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0 4px}.legend span{font-size:11px;border-radius:20px;padding:6px 10px;border:1px solid #52657e;background:#17283d}.legend .r1{border-color:#71849c}.legend .r2{border-color:#4b9b7d}.legend .r3{border-color:#9b7bc7}.legend .r4{border-color:#75b5f2}.legend .r5{border-color:#e7c477}
+.count{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 2px}.editor{display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.editor.show{display:block}.editor h3{margin:0 0 10px;font-size:15px}.formrow{display:flex;gap:7px;flex-wrap:wrap}.formrow input{flex:1;min-width:125px}.help{font-size:11px;line-height:1.65;color:var(--muted);margin:9px 2px 0}.status{text-align:center;font-size:11px;color:#a7bad3;margin-top:10px}
+@media(max-width:650px){body{padding:9px}.panel{padding:9px}.grid{gap:4px}.slot{min-height:58px;border-radius:7px;padding:4px 2px}.slot .name{font-size:10px}.slot .num{font-size:9px}.slot .rank{font-size:8px}.del{font-size:9px;padding:3px 4px}.legend{gap:4px}.legend span{padding:5px 7px;font-size:10px}}
+@media(max-width:390px){.grid{gap:3px}.slot{min-height:51px}.slot .name{font-size:9px}}
+@media print{body{background:#fff;color:#111;padding:0}.panel{background:#fff;color:#111;box-shadow:none}.topbar,.editor,.del{display:none!important}.commander{background:#fff;color:#111}.commander small{color:#79551c}.commander input{color:#111;background:#fff}.slot{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero p,.board-title span,.count{color:#555}}
+</style>
+</head>
+<body><main class="wrap" id="capture">
+<header class="hero"><div class="eyebrow">EID · ELITE ORDER</div><h1>영지 배치표</h1><p>하나의 질서, 백 개의 자리, 하나의 전력</p></header>
+<section class="panel">
+<div class="topbar"><button class="btn" id="login">관리자 로그인</button><button class="btn" id="logout" hidden>로그아웃</button><button class="btn gold" id="export">배치표 사진 저장</button></div>
+<div class="commander"><small>★ CENTRAL COMMAND ★</small><b>선봉대장 · 중앙 고정 자리</b><div class="coord"><input id="coordX" type="number" placeholder="X 좌표"><input id="coordY" type="number" placeholder="Y 좌표"></div></div>
+<div class="board-title"><strong>GUILD FORMATION</strong><span>일반 배치 자리 100칸</span></div>
+<div class="grid" id="grid"></div>
+<div class="legend">
+<span class="r5">R5 · 총 사령관</span><span class="r4">R4 · 지휘관</span><span class="r3">R3 · 정예 기사</span><span class="r2">R2 · 기사</span><span class="r1">R1 · 기사 단원</span><span>빈자리 · 미배치</span>
+</div><div class="count" id="count">배치 인원 0 / 100</div>
+<div class="editor" id="editor"><h3>길드원 관리</h3><div class="formrow"><input id="memberName" placeholder="길드원 이름" maxlength="24"><select id="memberRank"><option value="R1">R1</option><option value="R2">R2</option><option value="R3">R3</option><option value="R4">R4</option><option value="R5">R5</option></select><select id="memberSlot"></select><button class="btn gold" id="add">자리 배치</button></div><p class="help">빈자리를 선택해 길드원을 배치하세요. 이름이 있는 칸을 끌어 빈 칸에 놓으면 이동합니다. 이미 사용 중인 칸에는 놓을 수 없습니다. 각 칸에는 한 명만 배치할 수 있으며, × 버튼으로 삭제할 수 있습니다. 변경 사항은 모든 접속자에게 실시간 반영됩니다.</p></div>
+<div class="status" id="status">열람 모드 · 변경 사항은 서버에 저장됩니다</div>
+</section></main>
+<script src="/socket.io/socket.io.js"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let members=[],admin=false,password="",bx=null,by=null,dragId=null,socket=null,saveTimer=null;
+const rankNames={R1:"기사 단원",R2:"일반 기사",R3:"핵심 기사",R4:"지휘관",R5:"총 사령관"};
+function memberAt(cell){return members.find(m=>Number(m.cell)===cell)}
+function render(){
+ const grid=$("grid");grid.innerHTML="";
+ $("memberSlot").innerHTML=Array.from({length:100},(_,i)=>`<option value="${i}" ${memberAt(i)?"disabled":""}>${String(i+1).padStart(2,"0")}번 자리${memberAt(i)?" · 사용 중":""}</option>`).join("");
+ for(let i=0;i<100;i++){
+  const m=memberAt(i),el=document.createElement("div");el.className="slot "+(m?String(m.rank||"R1").toLowerCase():"empty");el.dataset.cell=i;el.draggable=!!(admin&&m);
+  const num=document.createElement("span");num.className="num";num.textContent=String(i+1).padStart(2,"0");el.append(num);
+  const name=document.createElement("span");name.className="name";name.textContent=m?m.name:"빈자리";el.append(name);
+  if(m){const r=document.createElement("span");r.className="rank";r.textContent=m.rank+" · "+(rankNames[m.rank]||"기사 단원");el.append(r)}
+  if(admin&&m){const del=document.createElement("button");del.className="del";del.textContent="×";del.title="삭제";del.onclick=e=>{e.stopPropagation();if(confirm(m.name+"님을 배치표에서 삭제할까요?")){members=members.filter(x=>x!==m);save()}};el.append(del)}
+  el.addEventListener("dragstart",e=>{if(!admin||!m){e.preventDefault();return}dragId=m.id??members.indexOf(m);e.dataTransfer.setData("text/plain",String(dragId))});
+  el.addEventListener("touchstart",e=>{if(admin&&m){dragId=m.id??members.indexOf(m);el.dataset.touchDrag="1"}},{passive:true});
+  el.addEventListener("touchend",e=>{if(!admin||dragId===null||!el.dataset.touchDrag)return;const t=e.changedTouches[0],target=document.elementFromPoint(t.clientX,t.clientY)?.closest(".slot");delete el.dataset.touchDrag;if(!target)return;const dest=Number(target.dataset.cell);const moving=members.find(x=>String(x.id??members.indexOf(x))===String(dragId));if(moving&&!memberAt(dest)){moving.cell=dest;save()}dragId=null;});
+  el.addEventListener("touchcancel",()=>{dragId=null;delete el.dataset.touchDrag});
+  el.addEventListener("dragover",e=>{if(admin&&!m){e.preventDefault();el.classList.add("over")}});
+  el.addEventListener("dragleave",()=>el.classList.remove("over"));
+  el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("over");if(!admin||m)return;const key=e.dataTransfer.getData("text/plain");const from=members.find(x=>String(x.id??members.indexOf(x))===key);if(!from)return;from.cell=i;save()});
+  grid.append(el);
+ }
+ $("count").textContent=`배치 인원 ${members.length} / 100`;
+}
+async function load(){try{const r=await fetch("/api/state");const d=await r.json();members=(d.members||[]).map((m,i)=>({...m,id:m.id??("m"+i)}));if(d.captain){$("coordX").value=d.captain.x??"";$("coordY").value=d.captain.y??""}render()}catch{$("status").textContent="서버 연결 실패"}}
+async function save(){if(!admin)return;const data={members,captain:{x:$("coordX").value,y:$("coordY").value}};try{const r=await fetch("/api/state",{method:"POST",headers:{"Content-Type":"application/json","x-admin-auth":password},body:JSON.stringify(data)});if(!r.ok)throw Error();$("status").textContent="저장 완료 · 다른 접속자에게 반영됨";render()}catch{$("status").textContent="저장 실패 · 연결을 확인해주세요";alert("저장에 실패했습니다. 인터넷 연결을 확인해주세요.")}}
+$("login").onclick=async()=>{const p=prompt("R4/R5 관리자 비밀번호를 입력하세요");if(p===null)return;try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:p})});const d=await r.json();if(!d.ok){alert("비밀번호가 틀렸습니다.");return}admin=true;password=p;$("login").hidden=true;$("logout").hidden=false;$("editor").classList.add("show");$("status").textContent="관리자 편집 모드";render()}catch{alert("서버에 연결할 수 없습니다.")}};
+$("logout").onclick=()=>{admin=false;password="";$("login").hidden=false;$("logout").hidden=true;$("editor").classList.remove("show");$("status").textContent="열람 모드";render()};
+$("add").onclick=()=>{if(!admin)return;const name=$("memberName").value.trim(),rank=$("memberRank").value,cell=Number($("memberSlot").value);if(!name)return alert("길드원 이름을 입력해주세요.");if(memberAt(cell))return alert("이미 사용 중인 자리입니다. 빈자리를 선택해주세요.");if(members.length>=100)return alert("100칸이 모두 사용 중입니다.");members.push({id:"m"+Date.now()+Math.random().toString(16).slice(2),name,rank,cell});$("memberName").value="";save()};
+$("coordX").addEventListener("change",()=>save());$("coordY").addEventListener("change",()=>save());
+if(typeof io==="function"){socket=io();socket.on("state",d=>{if(admin)return;members=(d.members||[]).map((m,i)=>({...m,id:m.id??("m"+i)}));if(d.captain){$("coordX").value=d.captain.x??"";$("coordY").value=d.captain.y??""}render()})}
+$("export").onclick=async()=>{const buttons=document.querySelector(".topbar"),editor=$("editor");buttons.style.visibility="hidden";editor.style.display="none";try{if(window.html2canvas){const canvas=await html2canvas($("capture"),{backgroundColor:"#0b1220",scale:2,useCORS:true});const a=document.createElement("a");a.download="EID_영지_배치표.png";a.href=canvas.toDataURL("image/png");a.click()}else{window.print()}}catch{window.print()}finally{buttons.style.visibility="visible";editor.style.display=admin?"block":"none"}};
+load();
+</script></body></html>
